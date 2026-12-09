@@ -455,6 +455,27 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
   line-height: 1;
 }
 .word-mark.is-positive { color: #185e40; background: #cdebd3; }
+.student-check {
+  appearance: none;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  margin-left: auto;
+  border: 2px solid #438b85;
+  border-radius: 7px;
+  background: #fffefa;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color .15s, border-color .15s, transform .15s;
+}
+.student-check:hover:not(:disabled) { transform: scale(1.06); background: #eef9f4; }
+.student-check:checked { background: #d7eee1; border-color: #347e64; }
+.student-check:checked::after { content: '✓'; color: #246448; font-size: 19px; line-height: 1; font-weight: 1000; }
+.student-check:disabled { cursor: default; opacity: 1; }
+.word-mark { margin-left: 0; }
+.word-tile.answer-correct { border-color: #78b88d; box-shadow: inset 0 0 0 1px #78b88d; }
+.word-tile.answer-incorrect { border-color: #d78a9c; }
 
 .sentence-starters, .answers {
   display: grid;

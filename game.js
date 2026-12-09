@@ -1,7 +1,7 @@
 'use strict';
 
 const $ = (selector) => document.querySelector(selector);
-const asset = (file) => `./assets/${file}.webp`;
+const asset = (file) => `./assets/${file}.${file === 'microphone' ? 'svg' : 'webp'}`;
 
 const colours = [
   { id: 'mint', label: 'Mint', art: 'body-mint', tone: '#38b8ac' },
@@ -41,7 +41,8 @@ const parts = [
   ] },
   { id: 'accessory', label: 'Accessory', options: [
     { id: 'goggles', label: 'Goggles', art: 'goggles', x: 41.5, y: 18.1, width: 17 },
-    { id: 'none', label: 'No goggles' },
+    { id: 'mic', label: 'Microphone', art: 'microphone', x: 54, y: 39, width: 13 },
+    { id: 'none', label: 'No accessory' },
   ] },
 ];
 
@@ -52,7 +53,7 @@ const actions = [
   { word: 'jump', part: 'legs', options: ['frog'], art: 'leg-frog', tint: 'green' },
   { word: 'climb', part: 'arms', options: ['monkey'], art: 'arm-monkey', tint: 'peach' },
   { word: 'swing', part: 'arms', options: ['monkey'], art: 'arm-monkey', tint: 'green' },
-  { word: 'sing', part: 'mouth', options: ['open'], art: 'mouth-open', tint: 'violet' },
+  { word: 'sing', part: 'accessory', options: ['mic'], art: 'microphone', tint: 'violet' },
   { word: 'dance', part: 'legs', options: ['trainer'], art: 'leg-trainer', tint: 'blue' },
   { word: 'see in the dark', part: 'eyes', options: ['glow'], art: 'eyes-glow', tint: 'yellow' },
 ];
@@ -174,6 +175,8 @@ function describeMonster() {
 }
 
 function updateMonster(animate = false) {
+  state.answersVisible = false;
+  document.querySelectorAll('.student-check').forEach((check) => { check.checked = false; check.disabled = false; });
   updateSelectors();
   const layers = document.createDocumentFragment();
   const paintPart = (id) => {
@@ -214,10 +217,20 @@ function displayWordList() {
     image.append(picture(action.art));
     const label = document.createElement('span');
     label.textContent = action.word;
+    const check = document.createElement('input');
+    check.type = 'checkbox';
+    check.className = 'student-check';
+    check.setAttribute('aria-label', `I think it can ${action.word}`);
+    check.addEventListener('change', () => {
+      if (state.answersVisible) {
+        state.answersVisible = false;
+        renderAnswers();
+      }
+    });
     const tick = document.createElement('span');
     tick.className = 'word-mark';
     tick.hidden = true;
-    item.append(image, label, tick);
+    item.append(image, label, check, tick);
     return item;
   });
   $('#word-list').replaceChildren(...words);
@@ -237,16 +250,23 @@ function renderAnswers() {
   $('#answers').hidden = !reveal;
   const revealButton = $('#reveal-button');
   revealButton.setAttribute('aria-expanded', String(reveal));
-  revealButton.textContent = reveal ? 'Hide answers' : 'Show answers';
+  revealButton.textContent = reveal ? 'Hide check' : 'Check my answers';
 
   actions.forEach((action, index) => {
-    const mark = $('#word-list').children[index].querySelector('.word-mark');
+    const row = $('#word-list').children[index];
+    const mark = row.querySelector('.word-mark');
+    const check = row.querySelector('.student-check');
     mark.hidden = !reveal;
+    check.disabled = reveal;
     if (reveal) {
-      const positive = canDo(action);
-      mark.textContent = positive ? '✓' : '×';
-      mark.classList.toggle('is-positive', positive);
-      mark.setAttribute('aria-label', positive ? 'Can' : 'Can’t');
+      const correct = check.checked === canDo(action);
+      mark.textContent = correct ? '✓' : '×';
+      mark.classList.toggle('is-positive', correct);
+      mark.setAttribute('aria-label', correct ? 'Correct' : 'Try again');
+      row.classList.toggle('answer-correct', correct);
+      row.classList.toggle('answer-incorrect', !correct);
+    } else {
+      row.classList.remove('answer-correct', 'answer-incorrect');
     }
   });
 
