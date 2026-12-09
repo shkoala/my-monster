@@ -298,13 +298,13 @@ function surprise() {
   for (const part of parts) newParts[part.id] = pick(part.options).id;
   state.parts = newParts;
 
-  if (Object.keys(oldParts).every((key) => oldParts[key] === newParts[key])) {
-    newParts.colour = pick(colours.filter((colour) => colour.id !== oldParts.colour)).id;
-  }
   // Keep at least one of the five core actions available for the speaking turn.
   if (!coreActions.some(canDo)) {
     const action = pick(coreActions);
     newParts[action.part] = pick(action.options);
+  }
+  if (Object.keys(oldParts).every((key) => oldParts[key] === newParts[key])) {
+    newParts.colour = pick(colours.filter((colour) => colour.id !== oldParts.colour)).id;
   }
 
   nameInput.value = pick(names.filter((name) => name !== monsterName()));
