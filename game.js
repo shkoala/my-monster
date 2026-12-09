@@ -176,7 +176,7 @@ function describeMonster() {
 
 function updateMonster(animate = false) {
   state.answersVisible = false;
-  document.querySelectorAll('.student-check').forEach((check) => { check.checked = false; check.disabled = false; });
+  document.querySelectorAll('.ability-choice').forEach((b) => { b.setAttribute('aria-pressed','false'); b.disabled=false; });
   updateSelectors();
   const layers = document.createDocumentFragment();
   const paintPart = (id) => {
@@ -215,22 +215,27 @@ function displayWordList() {
     const image = document.createElement('span');
     image.className = 'word-picture';
     image.append(picture(action.art));
+    if(action.word === 'fly') { image.append(picture('wing-bird')); image.classList.add('double-wings'); }
     const label = document.createElement('span');
     label.textContent = action.word;
-    const check = document.createElement('input');
-    check.type = 'checkbox';
-    check.className = 'student-check';
-    check.setAttribute('aria-label', `I think it can ${action.word}`);
-    check.addEventListener('change', () => {
-      if (state.answersVisible) {
+    const choices = document.createElement('div');
+    choices.className = 'ability-choices';
+    for (const value of ['yes','no']) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'ability-choice';
+      button.dataset.answer = value;
+      button.textContent = value === 'yes' ? 'CAN' : 'CAN’T';
+      button.setAttribute('aria-pressed','false');
+      button.setAttribute('aria-label', (value === 'yes' ? 'Can ' : 'Cannot ') + action.word);
+      button.addEventListener('click', () => {
+        for (const other of choices.children) other.setAttribute('aria-pressed',String(other === button));
         state.answersVisible = false;
         renderAnswers();
-      }
-    });
-    const tick = document.createElement('span');
-    tick.className = 'word-mark';
-    tick.hidden = true;
-    item.append(image, label, check, tick);
+      });
+      choices.append(button);
+    }
+    item.append(image,label,choices);
     return item;
   });
   $('#word-list').replaceChildren(...words);
@@ -254,20 +259,17 @@ function renderAnswers() {
 
   actions.forEach((action, index) => {
     const row = $('#word-list').children[index];
-    const mark = row.querySelector('.word-mark');
-    const check = row.querySelector('.student-check');
-    mark.hidden = !reveal;
-    check.disabled = reveal;
-    if (reveal) {
-      const correct = check.checked === canDo(action);
-      mark.textContent = correct ? '✓' : '×';
-      mark.classList.toggle('is-positive', correct);
-      mark.setAttribute('aria-label', correct ? 'Correct' : 'Try again');
-      row.classList.toggle('answer-correct', correct);
-      row.classList.toggle('answer-incorrect', !correct);
-    } else {
-      row.classList.remove('answer-correct', 'answer-incorrect');
+    const buttons = [...row.querySelectorAll('.ability-choice')];
+    const selected = buttons.find(b => b.getAttribute('aria-pressed') === 'true');
+    const actual = canDo(action) ? 'yes' : 'no';
+    for (const button of buttons) {
+      button.disabled = reveal;
+      button.classList.toggle('ability-correct', reveal && button.dataset.answer === actual);
+      button.classList.toggle('ability-wrong', reveal && button === selected && button.dataset.answer !== actual);
     }
+    row.classList.toggle('answer-correct', reveal && !!selected && selected.dataset.answer === actual);
+    row.classList.toggle('answer-incorrect', reveal && !!selected && selected.dataset.answer !== actual);
+
   });
 
   if (reveal) {
@@ -361,6 +363,7 @@ function showQuestion(moveFocus = false) {
   const questionPicture = $('#question-picture');
   questionPicture.className = `question-picture tint-${action.tint}`;
   questionPicture.replaceChildren(picture(action.art));
+  if(action.word === 'fly') { questionPicture.append(picture('wing-bird')); questionPicture.classList.add('double-wings'); }
   $('#question-text').textContent = `Can ${monsterName() === 'My monster' ? 'your monster' : monsterName()} ${action.word}?`;
   for (const button of answerButtons) {
     button.disabled = false;
@@ -420,6 +423,10 @@ modeButtons.forEach((button) => button.addEventListener('click', () => setMode(b
 $('#surprise-button').addEventListener('click', surprise);
 $('#practice-next').addEventListener('click', () => setMode(state.mode === 'build' ? 'speak' : 'quiz', true));
 $('#reveal-button').addEventListener('click', () => {
+  if (!state.answersVisible && [...document.querySelectorAll('.ability-choices')].some(group => !group.querySelector('[aria-pressed="true"]'))) {
+    $('#reveal-button').textContent = 'Choose CAN or CAN’T for every verb';
+    return;
+  }
   state.answersVisible = !state.answersVisible;
   renderAnswers();
 });
