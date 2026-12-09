@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9f4ed">
+  <meta name="description" content="Build a monster, then practise saying what it can and can’t do. An English speaking game by ШКОАЛА.">
+  <title>Build a Monster! | ШКОАЛА</title>
+  <link rel="icon" href="./assets/monster-icon.png">
+  <link rel="preload" href="./assets/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./game.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="wordmark">
+      <span class="logo-eye" aria-hidden="true"><img src="./assets/eyes-green.webp" width="32" height="32" alt=""></span>
+      <span>Build a <strong>Monster!</strong></span>
+    </h1>
+    <nav class="modes" aria-label="Game modes">
+      <button type="button" class="mode-button" data-mode="build" aria-pressed="true">Build</button>
+      <button type="button" class="mode-button" data-mode="speak" aria-pressed="false">Speak</button>
+      <button type="button" class="mode-button" data-mode="quiz" aria-pressed="false">Quiz</button>
+    </nav>
+    <a class="brand" href="https://vk.ru/abc_shkoala" target="_blank" rel="noopener" lang="ru">ШКОАЛА</a>
+  </header>
+
+  <main class="workshop" id="workshop" data-mode="build">
+    <section class="scene" aria-label="Your monster">
+      <div class="stage">
+        <img class="stage-background" src="./assets/workshop.webp" width="1120" height="1120" alt="" fetchpriority="high">
+        <div class="stage-shadow" aria-hidden="true"></div>
+        <div class="monster" id="monster" role="img" aria-label="Bogo the monster">
+          <div class="puppet" id="puppet" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="scene-controls">
+        <label class="monster-name" for="monster-name">
+          <span>Monster’s name</span>
+          <input type="text" id="monster-name" value="Bogo" maxlength="24" autocomplete="off" spellcheck="false">
+        </label>
+        <button type="button" class="button surprise" id="surprise-button">
+          <span class="spark" aria-hidden="true">✦</span> Surprise me!
+        </button>
+      </div>
+    </section>
+
+    <section class="panel parts-panel" id="parts-panel" aria-labelledby="parts-title">
+      <header class="panel-heading">
+        <h2 id="parts-title">Body parts</h2>
+        <p>Make your own monster.</p>
+      </header>
+      <div class="colour-row">
+        <span class="part-label" id="colour-label">Colour</span>
+        <div class="swatches" id="swatches" role="group" aria-labelledby="colour-label"></div>
+      </div>
+      <div class="part-list" id="part-list"></div>
+    </section>
+
+    <section class="panel practice-panel" id="practice-panel" aria-labelledby="practice-title">
+      <header class="panel-heading">
+        <h2 id="practice-title" tabindex="-1">What can it do?</h2>
+        <p id="practice-instruction">Look at its body parts and choose a verb.</p>
+      </header>
+
+      <div id="speaking-board">
+        <ul class="word-list" id="word-list" aria-label="Action words"></ul>
+        <div class="sentence-starters" id="sentence-starters" aria-label="Sentence starters">
+          <p>My monster <strong class="can-word">can</strong> …</p>
+          <p>It <strong class="cant-word">can’t</strong> …</p>
+        </div>
+        <div id="answers" class="answers" aria-live="polite" hidden>
+          <p id="positive-answer"></p>
+          <p id="negative-answer"></p>
+        </div>
+        <div class="practice-actions">
+          <button type="button" class="button primary" id="practice-next">Let’s speak <span aria-hidden="true">→</span></button>
+          <button type="button" class="button quiet" id="reveal-button" aria-expanded="false" aria-controls="answers" hidden>Show answers</button>
+        </div>
+      </div>
+
+      <div id="quiz-board" hidden>
+        <div id="quiz-round">
+          <p class="quiz-count" id="quiz-count"></p>
+          <progress id="quiz-progress" value="0" max="9" aria-label="Quiz progress"></progress>
+          <div class="question-picture" id="question-picture"></div>
+          <h3 id="question-text" tabindex="-1"></h3>
+          <div class="quiz-choices" id="quiz-choices" aria-label="Your answer">
+            <button type="button" class="button yes-button" data-answer="yes">Yes, it can.</button>
+            <button type="button" class="button no-button" data-answer="no">No, it can’t.</button>
+          </div>
+          <p class="quiz-feedback" id="quiz-feedback" role="status"></p>
+          <button type="button" class="button primary" id="quiz-next" hidden>Next question</button>
+        </div>
+        <div class="quiz-results" id="quiz-results" hidden>
+          <span class="result-star" aria-hidden="true">★</span>
+          <h3 id="result-heading" tabindex="-1">Quiz complete!</h3>
+          <p id="result-score"></p>
+          <button type="button" class="button primary" id="retry-quiz">Play again</button>
+          <button type="button" class="button quiet" id="back-to-speak">Back to speaking</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="visually-hidden" id="announcement" role="status"></div>
+
+  <template id="part-template">
+    <div class="part-row">
+      <div class="part-copy">
+        <span class="part-label"></span>
+        <span class="option-label"></span>
+      </div>
+      <div class="part-picker" role="group">
+        <button type="button" class="part-arrow previous"><span class="chevron" aria-hidden="true"></span></button>
+        <span class="part-preview" aria-hidden="true"><img alt=""><span class="empty-part">—</span></span>
+        <button type="button" class="part-arrow next"><span class="chevron" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </template>
+</body>
+</html>
