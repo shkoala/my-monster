@@ -1,15 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 320">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 580">
 <defs>
  <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#b9c9d0"/><stop offset="1" stop-color="#718a98"/></linearGradient>
  <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#65e2d4"/><stop offset="1" stop-color="#168e91"/></linearGradient>
  <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d5a5ff"/><stop offset="1" stop-color="#7440c4"/></linearGradient>
 </defs>
-<ellipse cx="128" cy="298" rx="72" ry="12" fill="#263e4a" opacity=".16"/>
-<path d="M92 205h72v52H92z" fill="url(#silver)" stroke="#637b8a" stroke-width="5"/>
-<path d="M79 245h98v24H79z" rx="10" fill="url(#purple)" stroke="#6339a7" stroke-width="5"/>
-<path d="M54 270h148v28H54z" fill="url(#silver)" stroke="#637b8a" stroke-width="5"/>
-<path d="M65 269q63-28 126 0v19q-63 25-126 0z" fill="url(#teal)" stroke="#167f86" stroke-width="5"/>
-<path d="M47 72q0-49 81-49t81 49v111q0 48-81 48t-81-48z" fill="url(#silver)" stroke="#637b8a" stroke-width="7"/>
+<ellipse cx="128" cy="550" rx="100" ry="15" fill="#263e4a" opacity=".22"/><ellipse cx="128" cy="538" rx="90" ry="22" fill="url(#purple)" stroke="#6339a7" stroke-width="5"/><rect x="116" y="215" width="24" height="320" rx="10" fill="url(#silver)" stroke="#637b8a" stroke-width="5"/><rect x="110" y="355" width="36" height="24" rx="8" fill="url(#purple)"/><path d="M47 72q0-49 81-49t81 49v111q0 48-81 48t-81-48z" fill="url(#silver)" stroke="#637b8a" stroke-width="7"/>
 <path d="M63 78q0-37 65-37t65 37v96q0 36-65 36t-65-36z" fill="#168f9b" stroke="#e9f4f4" stroke-width="5"/>
 <g fill="none" stroke="#f8ffff" stroke-width="13" stroke-linecap="round">
  <path d="M76 65h104M70 91h116M68 118h120M68 145h120M75 172h106"/>
@@ -20,6 +15,4 @@
 <path d="M48 85q-27 4-27 31v42q0 26 27 30M208 85q27 4 27 31v42q0 26-27 30" fill="none" stroke="url(#purple)" stroke-width="12" stroke-linecap="round"/>
 <circle cx="25" cy="136" r="15" fill="url(#purple)" stroke="#673ba9" stroke-width="4"/>
 <circle cx="231" cy="136" r="15" fill="url(#purple)" stroke="#673ba9" stroke-width="4"/>
-<path d="M89 224v28M167 224v28" stroke="#637b8a" stroke-width="12" stroke-linecap="round"/>
-<path d="M94 258h68" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".65"/>
 </svg>
