@@ -35,13 +35,13 @@ const parts = [
     { id: 'none', label: 'No wings' },
   ] },
   { id: 'tail', label: 'Tail', options: [
-    { id: 'fish', label: 'Fish tail', art: 'tail-fish', x: 61.2, y: 48.5, width: 32 },
-    { id: 'fluffy', label: 'Fluffy tail', art: 'tail-fluffy', x: 61.9, y: 48.5, width: 28.5 },
+    { id: 'fish', label: 'Fish tail', art: 'tail-fish', x: 55, y: 48.5, width: 32 },
+    { id: 'fluffy', label: 'Fluffy tail', art: 'tail-fluffy', x: 54.5, y: 48.5, width: 28.5 },
     { id: 'none', label: 'No tail' },
   ] },
   { id: 'accessory', label: 'Accessory', options: [
     { id: 'goggles', label: 'Goggles', art: 'goggles', x: 41.5, y: 18.1, width: 17 },
-    { id: 'mic', label: 'Microphone', art: 'microphone', x: 54, y: 39, width: 13 },
+    { id: 'mic', label: 'Microphone', art: 'microphone', x: 43.5, y: 48.5, width: 13 },
     { id: 'none', label: 'No accessory' },
   ] },
 ];
